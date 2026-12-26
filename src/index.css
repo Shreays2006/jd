@@ -1,21 +1,32 @@
 @import "tailwindcss";
 
+@theme {
+  --color-charcoal: #111827;
+  --color-slate-copy: #4b5563;
+  --color-crimson: #b91c1c;
+  --color-ash: #f3f4f6;
+}
+
 @layer base {
   :root {
     --font-display: 'Space Grotesk', sans-serif;
     --font-sans: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #08090b;
-    color: #f1f5f9;
+    font-size: 15px;
+    line-height: 1.65;
+    background-color: #ffffff;
+    color: #111827;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   .font-mono-tech {
@@ -23,41 +34,99 @@
   }
 }
 
-/* Precision Engineering Blueprint Grid */
+/* Crisp Swiss Architectural Grid */
 .bg-blueprint-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
 }
 
 .bg-micro-grid {
-  background-size: 16px 16px;
+  background-size: 20px 20px;
   background-image:
-    linear-gradient(to right, rgba(245, 158, 11, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(185, 28, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 28, 28, 0.05) 1px, transparent 1px);
 }
 
-/* Molten Glow & Metallic Borders */
+/* Executive Card Surfaces */
 .molten-glow {
   box-shadow:
-    0 0 40px -10px rgba(245, 158, 11, 0.25),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    0 18px 40px -15px rgba(17, 24, 39, 0.14),
+    0 0 0 1px rgba(185, 28, 28, 0.22);
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(19, 22, 28, 0.88), rgba(11, 13, 17, 0.94));
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 10px 30px -12px rgba(17, 24, 39, 0.08);
 }
 
-.metallic-sheen {
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.01) 40%,
-    rgba(245, 158, 11, 0.05) 100%
-  );
+/* Swiss Executive Card with Crimson Top Edge Accent */
+.luxury-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 4px 18px -6px rgba(17, 24, 39, 0.06);
+  transition:
+    border-color 0.35s var(--ease-executive),
+    transform 0.35s var(--ease-executive),
+    box-shadow 0.35s var(--ease-executive);
+}
+
+.luxury-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #b91c1c, transparent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-executive), left 0.35s var(--ease-executive), right 0.35s var(--ease-executive);
+  pointer-events: none;
+}
+
+.luxury-card:hover {
+  border-color: #b91c1c;
+  box-shadow: 0 16px 36px -14px rgba(185, 28, 28, 0.16);
+  transform: translateY(-2px);
+}
+
+.luxury-card:hover::after {
+  opacity: 1;
+  left: 6%;
+  right: 6%;
+}
+
+/* Executive Crimson Red Primary CTA */
+.btn-brass {
+  position: relative;
+  overflow: hidden;
+  background: #b91c1c;
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(185, 28, 28, 0.38);
+  transition: all 0.3s var(--ease-executive);
+}
+
+.btn-brass:hover {
+  background: #991b1b;
+  box-shadow: 0 12px 28px -6px rgba(185, 28, 28, 0.48);
+  transform: translateY(-1px);
+}
+
+/* Calm Staggered Scroll Reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s var(--ease-executive),
+    transform 0.7s var(--ease-executive);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Infinite OEM & Capability Marquee */
@@ -73,25 +142,11 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
-}
-
-/* Subtle pulse scanline */
-@keyframes scan-line {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(400%);
-  }
-}
-
-.animate-scan {
-  animation: scan-line 5s linear infinite;
 }
 
 /* Custom Scrollbar */
@@ -100,12 +155,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #08090b;
+  background: #f3f4f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272b34;
+  background: #9ca3af;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+  background: #b91c1c;
 }

@@ -41,26 +41,26 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
   };
 
   return (
-    <section id="contact" className="relative pt-20 sm:pt-28 pb-12 bg-[#08090B] border-t border-white/[0.06]">
-      <div className="absolute inset-0 bg-blueprint-grid opacity-50 pointer-events-none" />
+    <section id="contact" className="relative pt-20 sm:pt-28 pb-12 bg-[#F3F4F6] border-t border-[#E5E7EB]">
+      <div className="absolute inset-0 bg-blueprint-grid opacity-70 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-amber-400 mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
               <MapPin className="w-4 h-4" />
               Belagavi Industrial Footprint &amp; Connect
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] tracking-tight">
               Three Strategic Plants.{' '}
-              <span className="text-amber-400">One Single Point of Accountability.</span>
+              <span className="text-[#B91C1C]">One Single Point of Accountability.</span>
             </h2>
           </div>
 
           <button
             onClick={() => onOpenRfq()}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs self-start cursor-pointer"
+            className="btn-brass inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs self-start cursor-pointer"
           >
             Launch Detailed RFQ Builder
             <ArrowUpRight className="w-4 h-4" />
@@ -72,30 +72,32 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
           {SUBSIDIARIES.map((unit) => (
             <div
               key={unit.id}
-              className="p-6 rounded-2xl glass-panel border border-white/10 hover:border-amber-500/45 transition-all flex flex-col justify-between space-y-4"
+              className="luxury-card p-6 rounded-2xl bg-white flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] font-mono-tech text-amber-300">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#B91C1C]/10 border border-[#B91C1C]/25 text-[10px] font-mono-tech font-semibold text-[#B91C1C]">
                     <Building2 className="w-3 h-3" />
                     PLANT UNIT
                   </span>
-                  <span className="text-[11px] font-mono-tech text-slate-400">EST. {unit.established}</span>
+                  <span className="text-[11px] font-mono-tech text-[#4B5563] font-medium">
+                    EST. {unit.established}
+                  </span>
                 </div>
-                <h3 className="font-display text-xl font-bold text-white">{unit.name}</h3>
-                <div className="text-xs text-amber-400 mt-0.5">{unit.tagline}</div>
-                <p className="text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <h3 className="font-display text-xl font-bold text-[#111827]">{unit.name}</h3>
+                <div className="text-xs font-semibold text-[#B91C1C] mt-0.5">{unit.tagline}</div>
+                <p className="text-xs sm:text-sm text-[#4B5563] mt-4 leading-relaxed flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
                   <span>{unit.address}</span>
                 </p>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-slate-400">
-                  Head: <span className="text-white font-medium">{unit.plantHead}</span>
+              <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
+                <span className="text-[#4B5563]">
+                  Head: <span className="text-[#111827] font-bold">{unit.plantHead}</span>
                 </span>
                 <button
                   onClick={() => handleCopy(unit.id, unit.address)}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono-tech text-amber-400 hover:text-amber-300 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono-tech font-semibold text-[#B91C1C] hover:text-[#991B1B] cursor-pointer"
                 >
                   {copiedField === unit.id ? (
                     <>
@@ -116,64 +118,70 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
         <div className="grid lg:grid-cols-12 gap-8 items-start mb-20">
           {/* Left Direct Channels */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-5">
-              <h3 className="font-display text-2xl font-bold text-white">Direct Corporate Desk</h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-white border border-[#D1D5DB] shadow-sm space-y-5">
+              <h3 className="font-display text-2xl font-bold text-[#111827]">Direct Corporate Desk</h3>
+              <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 Connect directly with our Belagavi engineering, commercial sales, or HR recruitment cell for RFQ drawings
                 (STEP/IGES/PDF), OEM vendor audits, or engineering careers.
               </p>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#F3F4F6] border border-[#D1D5DB] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-lg bg-amber-500/15 text-amber-400">
+                    <div className="p-2.5 rounded-lg bg-[#B91C1C] text-white">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-[10px] font-mono-tech text-slate-400">DIRECT PHONE</div>
-                      <a href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`} className="text-sm font-bold text-white hover:text-amber-400">
+                      <div className="text-[10px] font-mono-tech text-[#4B5563] font-semibold">DIRECT PHONE</div>
+                      <a
+                        href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+                        className="text-sm font-bold text-[#111827] hover:text-[#B91C1C]"
+                      >
                         {COMPANY_INFO.phone}
                       </a>
                     </div>
                   </div>
                   <button
                     onClick={() => handleCopy('phone', COMPANY_INFO.phone)}
-                    className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                    className="p-2 rounded-lg hover:bg-white text-[#4B5563] hover:text-[#B91C1C] cursor-pointer"
                     aria-label="Copy phone number"
                   >
-                    {copiedField === 'phone' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copiedField === 'phone' ? <Check className="w-4 h-4 text-[#B91C1C]" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#F3F4F6] border border-[#D1D5DB] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-lg bg-amber-500/15 text-amber-400">
+                    <div className="p-2.5 rounded-lg bg-[#B91C1C] text-white">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-[10px] font-mono-tech text-slate-400">OFFICIAL EMAIL</div>
-                      <a href={`mailto:${COMPANY_INFO.email}`} className="text-sm font-bold text-white hover:text-amber-400">
+                      <div className="text-[10px] font-mono-tech text-[#4B5563] font-semibold">OFFICIAL EMAIL</div>
+                      <a
+                        href={`mailto:${COMPANY_INFO.email}`}
+                        className="text-sm font-bold text-[#111827] hover:text-[#B91C1C]"
+                      >
                         {COMPANY_INFO.email}
                       </a>
                     </div>
                   </div>
                   <button
                     onClick={() => handleCopy('email', COMPANY_INFO.email)}
-                    className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                    className="p-2 rounded-lg hover:bg-white text-[#4B5563] hover:text-[#B91C1C] cursor-pointer"
                     aria-label="Copy email address"
                   >
-                    {copiedField === 'email' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copiedField === 'email' ? <Check className="w-4 h-4 text-[#B91C1C]" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#F3F4F6] border border-[#D1D5DB] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-lg bg-amber-500/15 text-amber-400">
+                    <div className="p-2.5 rounded-lg bg-[#B91C1C] text-white">
                       <Globe className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-[10px] font-mono-tech text-slate-400">CORPORATE PORTAL</div>
-                      <div className="text-sm font-bold text-white">{COMPANY_INFO.website}</div>
+                      <div className="text-[10px] font-mono-tech text-[#4B5563] font-semibold">CORPORATE PORTAL</div>
+                      <div className="text-sm font-bold text-[#111827]">{COMPANY_INFO.website}</div>
                     </div>
                   </div>
                 </div>
@@ -181,21 +189,21 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
             </div>
 
             {/* Careers Callout */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/30 space-y-2">
-              <div className="flex items-center gap-2 text-amber-400 font-display font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white border border-[#D1D5DB] border-l-4 border-l-[#B91C1C] shadow-sm space-y-2">
+              <div className="flex items-center gap-2 text-[#B91C1C] font-display font-bold text-base">
                 <Briefcase className="w-4 h-4" />
                 Careers at JD Group India
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-[#4B5563] leading-relaxed">
                 Looking for CNC/VMC programmers, metallurgical engineers, CMM quality inspectors, or elevator assembly
-                specialists in Belagavi? Switch the form to <span className="text-amber-300 font-semibold">Careers</span>{' '}
+                specialists in Belagavi? Switch the form to <span className="text-[#B91C1C] font-bold">Careers</span>{' '}
                 to connect directly with our HR &amp; plant heads.
               </p>
             </div>
           </div>
 
           {/* Right Tabbed Form */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl glass-panel border border-white/10">
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#D1D5DB] shadow-md">
             <div className="flex flex-wrap gap-2 mb-6">
               {[
                 { id: 'rfq', label: 'Business / OEM Inquiry' },
@@ -211,8 +219,8 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
                   }}
                   className={`px-4 py-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                     inquiryMode === tab.id
-                      ? 'bg-amber-500 text-slate-950 border-amber-400'
-                      : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
+                      ? 'bg-[#B91C1C] text-white border-[#B91C1C] shadow-sm'
+                      : 'bg-[#F3F4F6] text-[#111827] border-[#D1D5DB] hover:border-[#B91C1C]'
                   }`}
                 >
                   {tab.label}
@@ -223,18 +231,20 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">FULL NAME *</label>
+                  <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
+                    FULL NAME *
+                  </label>
                   <input
                     required
                     type="text"
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     placeholder="e.g. Rajesh Kulkarni"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">
+                  <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
                     {inquiryMode === 'careers' ? 'CURRENT ROLE / SPECIALIZATION' : 'COMPANY / OEM NAME *'}
                   </label>
                   <input
@@ -243,41 +253,47 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
                     value={formState.company}
                     onChange={(e) => setFormState({ ...formState, company: e.target.value })}
                     placeholder={inquiryMode === 'careers' ? 'e.g. VMC Setter / Metallurgist' : 'e.g. Tata Hitachi / Global OEM'}
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">EMAIL ADDRESS *</label>
+                  <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
+                    EMAIL ADDRESS *
+                  </label>
                   <input
                     required
                     type="email"
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     placeholder="you@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">PHONE NUMBER</label>
+                  <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
+                    PHONE NUMBER
+                  </label>
                   <input
                     type="tel"
                     value={formState.phone}
                     onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                     placeholder="+91 98..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">TARGET UNIT / DIVISION</label>
+                <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
+                  TARGET UNIT / DIVISION
+                </label>
                 <select
                   value={formState.division}
                   onChange={(e) => setFormState({ ...formState, division: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0D1016] border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                 >
                   <option>JD Ferrocast (Foundry — Ductile &amp; Grey Iron)</option>
                   <option>Lotus Engineering (CNC Machining &amp; Earthmoving/Tractor)</option>
@@ -287,7 +303,7 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono-tech text-slate-400 mb-1.5">
+                <label className="block text-[11px] font-mono-tech text-[#4B5563] font-semibold mb-1.5">
                   {inquiryMode === 'careers'
                     ? 'EXPERIENCE & SKILLS SUMMARY *'
                     : 'COMPONENT SPECS, WEIGHT & ANNUAL VOLUME *'}
@@ -302,19 +318,19 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
                       ? 'Share your experience in foundry, CNC/VMC/VTL operations, metrology, or motor assembly...'
                       : 'Specify casting material (SG/Grey Iron), unit weight (40 kg – 1000 kg), machining tolerances, or elevator machine specs...'
                   }
-                  className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F9FAFB] border border-[#D1D5DB] text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#B91C1C] focus:bg-white"
                 />
               </div>
 
               {submittedMsg && (
-                <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200">
+                <div className="p-3.5 rounded-xl bg-[#B91C1C]/10 border border-[#B91C1C]/30 text-xs text-[#111827] font-medium">
                   {submittedMsg}
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm transition-all cursor-pointer"
+                className="btn-brass w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Dispatch to {COMPANY_INFO.email}
@@ -324,19 +340,17 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
         </div>
 
         {/* Corporate Footer */}
-        <footer className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <footer className="pt-8 border-t border-[#D1D5DB] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#4B5563]">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <div className="bg-white/95 rounded-md px-2 py-0.5 ring-1 ring-white/20">
-              <img src="/images/jd-logo.png" alt="JD Group India" className="h-6 w-auto object-contain" />
-            </div>
+            <img src="/images/jd-logo.png" alt="JD Group India" className="h-7 w-auto object-contain" />
             <span>•</span>
-            <span>Lotus Engineering</span>
+            <span className="font-semibold text-[#111827]">Lotus Engineering</span>
             <span>•</span>
-            <span>Hitech Engineering</span>
+            <span className="font-semibold text-[#111827]">Hitech Engineering</span>
             <span>•</span>
-            <span>JD Ferrocast</span>
+            <span className="font-semibold text-[#111827]">JD Ferrocast</span>
           </div>
-          <div className="font-mono-tech text-[11px] text-slate-400 text-center md:text-right">
+          <div className="font-mono-tech text-[11px] text-[#4B5563] text-center md:text-right">
             © 2026 JD Group India. All rights reserved. • #592, KIADB Machhe Industrial Area, Belagavi - 590014, Karnataka
           </div>
         </footer>

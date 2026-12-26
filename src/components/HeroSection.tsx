@@ -1,310 +1,320 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Download, Flame, Cpu, Cog, ChevronRight, Award } from 'lucide-react';
-import { COMPANY_INFO, OEM_PARTNERS, SUBSIDIARIES, FOUNDRY_SPECS, MACHINE_PARK } from '../data/companyData';
+import React, { useEffect, useState, useCallback } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { OEM_PARTNERS } from '../data/companyData';
 
 interface HeroSectionProps {
   onOpenRfq: (presetDivision?: string) => void;
 }
 
-const downloadCapabilitiesDossier = () => {
-  const lines = [
-    'JD GROUP INDIA — CORPORATE CAPABILITIES DOSSIER',
-    'Established: 1989 by Mr. J. D. Desai | Belagavi, Karnataka, India',
-    'Contact: marketing@jdgroupindia.com | +91 9611808001 | www.jdgroupindia.com',
-    '========================================================================',
-    '',
-    `MISSION: ${COMPANY_INFO.mission}`,
-    '',
-    'DIVISIONS:',
-    ...SUBSIDIARIES.map(
-      (s) => `- ${s.name} (Est. ${s.established}): ${s.tagline}\n  Head: ${s.plantHead} | Address: ${s.address}`
-    ),
-    '',
-    'FOUNDRY INFRASTRUCTURE (JD FERROCAST):',
-    ...FOUNDRY_SPECS.map((f) => `- ${f.label}: ${f.value} (${f.detail})`),
-    '- Moulding Box Sizes: 600x600x200 mm | 1000x900x350 mm | 1500x1000x350 mm',
-    '',
-    'CNC & MACHINING PARK (40+ MACHINES):',
-    ...MACHINE_PARK.map((m) => `- ${m.count}x ${m.name} (${m.fullName}): ${m.specs}`),
-    '',
-    'QUALITY & DIGITAL SAND LAB:',
-    '- Spectrometer, 3D CMM, UTM, Metallurgical Image Analyzer, Impact & Pressure Testing',
-    '- Digital Sand Testing Lab: Universal Strength Machine, Digital Permeability Meter, Sieve Shaker, AFS Grain Size Calculator, Core Hardness Tester',
-  ];
-  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'JD-Group-India-Capabilities-Dossier.txt';
-  a.click();
-  URL.revokeObjectURL(url);
-};
+interface HeroSlide {
+  id: string;
+  eyebrow: string;
+  headline: string;
+  subtext: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  layout: 'portrait-split' | 'full-bleed';
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'leadership-welcome',
+    eyebrow: 'EST. 1989 • BELAGAVI, INDIA',
+    headline: 'Welcome To JD Ferrocast Private Limited',
+    subtext:
+      'Leading Manufacturers of Automated Ductile (SG) & Grey Iron Castings, serving global OEMs from Belagavi, India.',
+    ctaLabel: 'Explore More',
+    ctaHref: '#divisions',
+    image: '/images/hero-slide1.jpg',
+    layout: 'portrait-split',
+  },
+  {
+    id: 'company-building',
+    eyebrow: 'FLAGSHIP FOUNDRY FACILITY',
+    headline: 'Automated Foundry & Precision Engineering',
+    subtext:
+      '10,000 MT/yr capacity at Sy. No. 592, KIADB Industrial Area, Machhe, Belagavi – 590014.',
+    ctaLabel: 'Our Infrastructure',
+    ctaHref: '#capabilities',
+    image: '/images/jd-ferrocast-building.jpg',
+    layout: 'full-bleed',
+  },
+  {
+    id: 'molten-foundry',
+    eyebrow: 'METALLURGICAL EXCELLENCE',
+    headline: 'Expertise In Precision Casting Solutions',
+    subtext:
+      'Delivering consistent, defect-free Ductile and Grey Iron castings to automotive, tractor, and heavy engineering industries.',
+    ctaLabel: 'View Products',
+    ctaHref: '#products',
+    image: '/images/hero-foundry.jpg',
+    layout: 'full-bleed',
+  },
+  {
+    id: 'quality-inspection',
+    eyebrow: 'METROLOGY & DIGITAL SAND LAB',
+    headline: 'Our Commitment: Zero Defects, Superior Quality',
+    subtext:
+      'Backed by digital sand testing labs, spectrometer certification, and CMM metrology.',
+    ctaLabel: 'Quality Standards',
+    ctaHref: '#quality',
+    image: '/images/hero-quality-split.jpg',
+    layout: 'full-bleed',
+  },
+  {
+    id: 'cnc-machining',
+    eyebrow: '40+ VMC / HMC / VTL / SPM MACHINES',
+    headline: 'Excellence In Machined Cast Components',
+    subtext:
+      'End-to-end integration from automated casting to heavy-duty CNC machining under JD Group.',
+    ctaLabel: 'Explore Capabilities',
+    ctaHref: '#capabilities',
+    image: '/images/hero-cnc-floor.jpg',
+    layout: 'full-bleed',
+  },
+];
+
+const AUTO_SLIDE_MS = 4800;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRfq }) => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-rotate hero spotlight every 6.5s
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % SUBSIDIARIES.length);
-    }, 6500);
-    return () => clearInterval(timer);
+  const goNext = useCallback(() => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
 
-  // Subtle interactive molten ember & precision coordinate particle field
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    const embers = Array.from({ length: 42 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.8 + 0.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -(Math.random() * 0.55 + 0.15),
-      alpha: Math.random() * 0.55 + 0.15,
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (const p of embers) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
-        }
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 158, 11, ${p.alpha})`;
-        ctx.fill();
-      }
-      animationId = requestAnimationFrame(render);
-    };
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener('resize', handleResize);
-    };
+  const goPrev = useCallback(() => {
+    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
-  const currentUnit = SUBSIDIARIES[activeSlide];
-
-  const getUnitIcon = (id: string) => {
-    if (id === 'ferrocast') return <Flame className="w-4 h-4 text-amber-400" />;
-    if (id === 'lotus') return <Cog className="w-4 h-4 text-sky-400" />;
-    return <Cpu className="w-4 h-4 text-emerald-400" />;
-  };
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(goNext, AUTO_SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, goNext]);
 
   return (
     <section
       id="overview"
-      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-32 pb-8 overflow-hidden bg-[#08090B]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative min-h-[88vh] lg:min-h-screen w-full flex flex-col justify-between pt-20 lg:pt-28 overflow-hidden bg-[#111827]"
     >
-      {/* Dynamic Background Photography Layers */}
-      {SUBSIDIARIES.map((unit, idx) => (
-        <div
-          key={unit.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-out pointer-events-none ${
-            idx === activeSlide ? 'opacity-40' : 'opacity-0'
-          }`}
-        >
-          <img
-            src={unit.image}
-            alt={unit.name}
-            className="w-full h-full object-cover object-center scale-105"
-          />
-        </div>
-      ))}
+      {/* Full-Width, Full-Height Background Layers */}
+      <div className="absolute inset-0 pointer-events-none">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === activeSlide;
 
-      {/* Dark Vignette + Blueprint Grid + Ember Canvas */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#08090B] via-[#08090B]/88 to-[#08090B]/55 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-transparent to-[#08090B]/85 pointer-events-none" />
-      <div className="absolute inset-0 bg-blueprint-grid pointer-events-none" />
-      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none opacity-80" />
-
-      {/* Main Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Narrative Column */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-mono-tech tracking-wider uppercase">
-              <Award className="w-3.5 h-3.5 text-amber-400" />
-              EST. 1989 • BELAGAVI, INDIA
-            </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[3.85rem] font-bold tracking-tight text-white leading-[1.05]">
-              Engineering Excellence Across{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-orange-500">
-                Castings, Machining &amp; Vertical Mobility.
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              JD Group unites automated ductile &amp; grey iron foundry operations, heavy-duty CNC machining, and
-              precision elevator traction systems under one roof — serving global OEMs from Belagavi since 1989.
-            </p>
-
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#divisions"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-xl shadow-amber-500/25 transition-all cursor-pointer"
+          if (slide.layout === 'portrait-split') {
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isActive ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[1.02] z-0'
+                }`}
               >
-                Explore Companies
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <button
-                type="button"
-                onClick={downloadCapabilitiesDossier}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-white font-semibold text-sm transition-all cursor-pointer"
-              >
-                <Download className="w-4 h-4 text-amber-400" />
-                Download Capabilities
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenRfq()}
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 text-amber-400 hover:text-amber-300 font-semibold text-sm transition-colors cursor-pointer"
-              >
-                Request RFQ →
-              </button>
-            </div>
-
-            {/* 4 Key Telemetry KPIs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
-              {COMPANY_INFO.keyMetrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="p-3.5 rounded-xl glass-panel border border-white/10 hover:border-amber-500/40 transition-colors"
-                >
-                  <div className="font-display text-xl sm:text-2xl font-bold text-white">{metric.value}</div>
-                  <div className="text-[11px] font-medium text-amber-400 mt-0.5">{metric.label}</div>
-                  <div className="text-[10px] font-mono-tech text-slate-400 mt-0.5">{metric.sub}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Interactive 3-Division Live Spotlight Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl glass-panel p-5 sm:p-6 molten-glow relative overflow-hidden">
-              {/* Subtle Scan Line */}
-              <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-amber-500/10 to-transparent animate-scan pointer-events-none" />
-
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-slate-400">
-                  Group Architecture // 0{activeSlide + 1}
-                </span>
-                <div className="flex gap-1.5">
-                  {SUBSIDIARIES.map((unit, idx) => (
-                    <button
-                      key={unit.id}
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`Select ${unit.name}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === activeSlide ? 'w-8 bg-amber-400' : 'w-3 bg-white/20 hover:bg-white/40'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Unit Visual Window */}
-              <div className="relative h-48 sm:h-56 rounded-xl overflow-hidden border border-white/10 mb-5 group">
                 <img
-                  src={currentUnit.image}
-                  alt={currentUnit.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src={slide.image}
+                  alt={slide.headline}
+                  className="absolute inset-0 w-full h-full object-cover object-[75%_15%]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono-tech text-amber-300">
-                  EST. {currentUnit.established}
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      {getUnitIcon(currentUnit.id)}
-                      <h3 className="font-display text-xl font-bold text-white">{currentUnit.name}</h3>
-                    </div>
-                    <p className="text-xs text-slate-300">{currentUnit.tagline}</p>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-mono-tech text-sm font-bold text-amber-400">
-                      {currentUnit.heroStat.value}
-                    </div>
-                  </div>
-                </div>
+                {/* Smooth Left-to-Right Jet Charcoal Gradient Overlay */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to right, rgba(17, 24, 39, 0.94) 0%, rgba(17, 24, 39, 0.80) 35%, rgba(17, 24, 39, 0.32) 60%, rgba(17, 24, 39, 0.08) 100%)',
+                  }}
+                />
+                {/* Subtle Top-to-Bottom Vignette */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to bottom, rgba(17, 24, 39, 0.55) 0%, rgba(17, 24, 39, 0) 25%)',
+                  }}
+                />
               </div>
+            );
+          }
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">{currentUnit.description}</p>
-
-              {/* Quick Division Switcher Pills */}
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {SUBSIDIARIES.map((unit, idx) => (
-                  <button
-                    key={unit.id}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`px-2.5 py-2 rounded-lg text-left border transition-all cursor-pointer ${
-                      idx === activeSlide
-                        ? 'bg-amber-500/15 border-amber-500/50 text-white'
-                        : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <div className="text-[11px] font-semibold truncate">{unit.name}</div>
-                    <div className="text-[9px] font-mono-tech text-slate-400 truncate">{unit.established}</div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
-                <span className="text-slate-400">
-                  Plant Head: <span className="text-white font-medium">{currentUnit.plantHead}</span>
-                </span>
-                <a
-                  href="#divisions"
-                  className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-semibold"
-                >
-                  Inspect Unit <ChevronRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isActive ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[1.02] z-0'
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.headline}
+                className="w-full h-full object-cover object-center"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(to right, rgba(17, 24, 39, 0.92) 0%, rgba(17, 24, 39, 0.78) 42%, rgba(17, 24, 39, 0.32) 100%)',
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/85 via-transparent to-[#111827]/45" />
             </div>
+          );
+        })}
+
+        {/* Subtle Hairline Architectural Grid */}
+        <div
+          className="absolute inset-0 pointer-events-none z-10 opacity-45"
+          style={{
+            backgroundSize: '48px 48px',
+            backgroundImage:
+              'linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+          }}
+        />
+      </div>
+
+      {/* Carousel Content Stage */}
+      <div className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-14 lg:px-16 py-10 sm:py-16">
+        <div className="w-full">
+          {/* Left Content Column */}
+          <div className="max-w-xl relative min-h-[290px] sm:min-h-[330px] flex items-center">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <div
+                  key={slide.id}
+                  aria-hidden={!isActive}
+                  className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full ${
+                    isActive
+                      ? 'opacity-100 translate-y-0 relative'
+                      : 'opacity-0 translate-y-4 absolute inset-0 pointer-events-none'
+                  }`}
+                >
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-[#B91C1C]/90 backdrop-blur-md text-white text-[11px] font-mono-tech tracking-[0.18em] uppercase mb-5 shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    {slide.eyebrow}
+                  </div>
+
+                  <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.02em] text-white leading-[1.08] mb-5 drop-shadow-[0_2px_16px_rgba(17,24,39,0.5)]">
+                    {slide.headline}
+                  </h1>
+
+                  <p className="text-[15px] sm:text-base text-[#E5E7EB] leading-[1.65] max-w-lg mb-8">
+                    {slide.subtext}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href={slide.ctaHref}
+                      className="btn-brass inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm"
+                    >
+                      {slide.ctaLabel}
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onOpenRfq()}
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/35 bg-white/12 hover:bg-white/22 backdrop-blur-md text-white font-semibold text-sm transition-all cursor-pointer"
+                    >
+                      Request a Quote
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Bottom Infinite OEM Trust Marquee */}
-      <div className="relative z-10 border-t border-b border-white/[0.07] bg-black/40 backdrop-blur-md py-3.5 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-12">
-          {[...OEM_PARTNERS, ...OEM_PARTNERS, ...OEM_PARTNERS].map((oem, i) => (
-            <div key={`${oem.name}-${i}`} className="flex items-center gap-3 whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-amber-500/70" />
-              <span className="font-display font-bold text-sm sm:text-base tracking-wide text-slate-200">
-                {oem.name}
-              </span>
-              <span className="text-[11px] font-mono-tech uppercase tracking-widest text-slate-500">
-                [{oem.sector}]
-              </span>
+      {/* Left / Right Arrow Controls */}
+      <button
+        type="button"
+        onClick={goPrev}
+        aria-label="Previous slide"
+        className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-[#B91C1C] text-[#111827] hover:text-white border border-[#D1D5DB] hover:border-[#B91C1C] shadow-md transition-all cursor-pointer absolute left-3 top-1/2 -translate-y-1/2 z-30"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        onClick={goNext}
+        aria-label="Next slide"
+        className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-[#B91C1C] text-[#111827] hover:text-white border border-[#D1D5DB] hover:border-[#B91C1C] shadow-md transition-all cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 z-30"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+
+      {/* Bottom Controls Bar (Dots + Slide Counter + OEM Marquee) */}
+      <div className="relative z-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-14 lg:px-16 pb-5 flex items-center justify-between gap-4">
+          {/* Indicator Dots */}
+          <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide selector">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Slide ${idx + 1}: ${slide.headline}`}
+                  onClick={() => setActiveSlide(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'w-10 bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)]'
+                      : 'w-2.5 bg-white/40 hover:bg-white/75'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          {/* Mobile Arrows + Telemetry Slide Counter */}
+          <div className="flex items-center gap-3">
+            <div className="flex sm:hidden items-center gap-2">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className="p-2 rounded-full bg-white/95 border border-[#D1D5DB] text-[#111827]"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next slide"
+                className="p-2 rounded-full bg-white/95 border border-[#D1D5DB] text-[#111827]"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
-          ))}
+            <span className="text-xs font-mono-tech text-[#111827] bg-white/95 border border-[#D1D5DB] px-3 py-1 rounded-full shadow-sm">
+              <span className="text-[#B91C1C] font-bold">0{activeSlide + 1}</span> / 0{HERO_SLIDES.length}
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom Infinite OEM Trust Marquee (Soft Ash Gray Strip) */}
+        <div className="border-t border-b border-[#E5E7EB] bg-[#F3F4F6] py-3.5 overflow-hidden">
+          <div className="animate-marquee flex items-center gap-12">
+            {[...OEM_PARTNERS, ...OEM_PARTNERS, ...OEM_PARTNERS].map((oem, i) => (
+              <div key={`${oem.name}-${i}`} className="flex items-center gap-3 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
+                <span className="font-display font-bold text-sm sm:text-base tracking-wide text-[#111827]">
+                  {oem.name}
+                </span>
+                <span className="text-[11px] font-mono-tech uppercase tracking-widest text-[#4B5563]">
+                  [{oem.sector}]
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
