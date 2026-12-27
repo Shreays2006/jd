@@ -163,11 +163,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRfq, currentPath, onNaviga
             alt="JD Group India"
             className="h-8 sm:h-9 w-auto object-contain shrink-0"
           />
-          <div className="hidden xl:block pl-2.5 border-l border-[#D1D5DB] max-w-[155px]">
-            <div className="text-[9.5px] font-mono-tech uppercase tracking-[0.1em] text-[#4B5563] leading-tight truncate">
+          <div className="hidden 2xl:block pl-2.5 border-l border-[#D1D5DB] max-w-[172px]">
+            <div className="text-[9px] font-mono-tech uppercase tracking-[0.06em] text-[#4B5563] leading-tight whitespace-nowrap">
               Precision Engineering &amp;
             </div>
-            <div className="text-[9.5px] font-mono-tech uppercase tracking-[0.1em] text-[#B91C1C] font-semibold leading-tight truncate">
+            <div className="text-[9px] font-mono-tech uppercase tracking-[0.06em] text-[#B91C1C] font-semibold leading-tight whitespace-nowrap">
               Foundry Conglomerate
             </div>
           </div>
