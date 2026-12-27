@@ -55,22 +55,26 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ onOpenRfq }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 4-Card Industries Served Grid */}
         <div className="mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
-            <Layers className="w-4 h-4" />
-            Industries Served
+          <div data-reveal="mask">
+            <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
+              <Layers className="w-4 h-4" />
+              Industries Served
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] tracking-tight mb-8">
+              Engineered for Critical{' '}
+              <span className="text-[#B91C1C]">Global Sectors</span>
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] tracking-tight mb-8">
-            Engineered for Critical{' '}
-            <span className="text-[#B91C1C]">Global Sectors</span>
-          </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {INDUSTRIES_SERVED.map((ind) => {
+            {INDUSTRIES_SERVED.map((ind, idx) => {
               const Icon = ind.icon;
               const isSelected = activeSector === ind.filterKey;
               return (
                 <button
                   key={ind.title}
                   onClick={() => setActiveSector(isSelected ? 'All Sectors' : ind.filterKey)}
+                  data-reveal="wave"
+                  style={{ '--reveal-delay': `${idx * 70}ms` } as React.CSSProperties}
                   className={`luxury-card text-left p-5 rounded-2xl transition-all cursor-pointer group ${
                     isSelected
                       ? '!border-[#B91C1C] !bg-[#F3F4F6] ring-1 ring-[#B91C1C]/25'
@@ -91,7 +95,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ onOpenRfq }) =
         </div>
 
         {/* Section Heading for Products */}
-        <div id="products" className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div id="products" className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-reveal="mask">
           <div>
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight">
               Flagship Component &amp; System Catalog
@@ -123,9 +127,11 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ onOpenRfq }) =
 
         {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((product) => (
+          {filtered.map((product, idx) => (
             <div
               key={product.id}
+              data-reveal="wave"
+              style={{ '--reveal-delay': `${(idx % 3) * 70}ms` } as React.CSSProperties}
               className="rounded-2xl bg-white border border-[#D1D5DB] hover:border-[#B91C1C] shadow-sm hover:shadow-xl overflow-hidden flex flex-col justify-between group transition-all duration-300"
             >
               <div>

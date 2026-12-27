@@ -105,6 +105,14 @@
         if (!preloader || window.__jdPreloaderRan) return;
         window.__jdPreloaderRan = true;
 
+        var path = window.location.pathname || '/';
+        if (path !== '/' && path !== '/index.html') {
+          preloader.style.display = 'none';
+          document.documentElement.classList.remove('jd-preload-lock');
+          document.body.classList.remove('jd-preload-lock');
+          return;
+        }
+
         document.documentElement.classList.add('jd-preload-lock');
         document.body.classList.add('jd-preload-lock');
 

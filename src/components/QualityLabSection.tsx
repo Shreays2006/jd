@@ -21,7 +21,7 @@ export const QualityLabSection: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7" data-reveal="mask">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
               <Microscope className="w-4 h-4" />
               Quality Assurance &amp; Metrology Labs
@@ -31,7 +31,7 @@ export const QualityLabSection: React.FC = () => {
               <span className="text-[#B91C1C]">Molten Chemistry to 3D CMM</span>
             </h2>
           </div>
-          <div className="lg:col-span-5 text-sm text-[#4B5563] leading-relaxed">
+          <div className="lg:col-span-5 text-sm text-[#4B5563] leading-relaxed" data-reveal="right">
             Headed by <span className="text-[#111827] font-bold">Chandrakant Angadi (Quality Systems Head)</span>, our
             in-house laboratories inspect every sand batch, melt heat, microstructure, and machined micron dimension to
             satisfy global OEM standards.
@@ -41,7 +41,7 @@ export const QualityLabSection: React.FC = () => {
         {/* Visual Showcase + Interactive Instrument Grid */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left: Metrology Lab Hero Card & Active Instrument Inspector */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-5" data-reveal="left">
             <div className="relative rounded-2xl overflow-hidden border border-[#D1D5DB] shadow-md h-64 sm:h-72">
               <img
                 src="/images/castings-quality.jpg"
@@ -119,12 +119,14 @@ export const QualityLabSection: React.FC = () => {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3.5">
-              {visibleItems.map((inst) => {
+              {visibleItems.map((inst, idx) => {
                 const isSelected = inst.id === selectedId;
                 return (
                   <button
                     key={inst.id}
                     onClick={() => setSelectedId(inst.id)}
+                    data-reveal="wave"
+                    style={{ '--reveal-delay': `${idx * 60}ms` } as React.CSSProperties}
                     className={`luxury-card text-left p-5 rounded-2xl transition-all cursor-pointer ${
                       isSelected
                         ? '!border-[#B91C1C] bg-white ring-1 ring-[#B91C1C]/25 shadow-md'

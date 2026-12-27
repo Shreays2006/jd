@@ -115,18 +115,161 @@
   transform: translateY(-1px);
 }
 
-/* Calm Staggered Scroll Reveal */
-.reveal-section {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.7s var(--ease-executive),
-    transform 0.7s var(--ease-executive);
+/* Refined GPU-Accelerated Scroll Reveal Engine */
+[data-reveal] {
+  will-change: transform, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.75s;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal-section.is-visible {
+/* Section Headings & Eyebrows: Clip-Path Mask Slide-Up */
+[data-reveal='mask'] {
+  opacity: 0;
+  transform: translateY(24px);
+  clip-path: inset(0 0 100% 0);
+  transition-property: transform, opacity, clip-path;
+  transition-duration: 0.8s;
+}
+[data-reveal='mask'].is-revealed {
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+
+/* 3-Company Switcher Cards: Staggered Vertical Pop-Up */
+[data-reveal='pop'] {
+  opacity: 0;
+  transform: scale(0.95) translateY(32px);
+  transition-property: transform, opacity;
+  transition-duration: 0.72s;
+}
+[data-reveal='pop'].is-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Infrastructure Split Sections: Directional Slide-In */
+[data-reveal='left'] {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition-property: transform, opacity;
+  transition-duration: 0.78s;
+}
+[data-reveal='left'].is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-reveal='right'] {
+  opacity: 0;
+  transform: translateX(30px);
+  transition-property: transform, opacity;
+  transition-duration: 0.78s;
+}
+[data-reveal='right'].is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-reveal='zoom-right'] {
+  opacity: 0;
+  transform: translateX(30px) scale(1.04);
+  transition-property: transform, opacity;
+  transition-duration: 0.85s;
+}
+[data-reveal='zoom-right'].is-revealed {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Industries & Quality Grids: Diagonal Wave Stagger */
+[data-reveal='wave'] {
+  opacity: 0;
+  transform: translate3d(12px, 22px, 0) scale(0.98);
+  transition-property: transform, opacity;
+  transition-duration: 0.68s;
+}
+[data-reveal='wave'].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Leadership Grid: Portrait Rise + Top Border Wipe + Name/Title Soft Fade */
+[data-reveal='portrait'] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition-property: transform, opacity;
+  transition-duration: 0.75s;
+  position: relative;
+}
+[data-reveal='portrait']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #b91c1c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+  pointer-events: none;
+  border-radius: 16px 16px 0 0;
+}
+[data-reveal='portrait'] .leader-meta {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 180ms);
+}
+[data-reveal='portrait'].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal='portrait'].is-revealed::before {
+  transform: scaleX(1);
+}
+[data-reveal='portrait'].is-revealed .leader-meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contact / CTA / Footer: Gentle Rise & Hairline Divider Draw */
+[data-reveal='rise'] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition-property: transform, opacity;
+  transition-duration: 0.72s;
+}
+[data-reveal='rise'].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal='divider'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 0.85s;
+}
+[data-reveal='divider'].is-revealed {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal]::before,
+  [data-reveal] .leader-meta {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Infinite OEM & Capability Marquee */
@@ -147,6 +290,108 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   SCOPED SUB-PAGE THEME: "Editorial Alabaster & Deep Emerald"
+   Strictly scoped inside .editorial-subpage-theme — zero leakage to homepage,
+   navbar, footer, or floating WhatsApp button.
+   ========================================================================== */
+.editorial-subpage-theme {
+  background-color: #f7f6f2;
+  color: #0d241e;
+}
+
+.editorial-subpage-theme .subpage-eyebrow {
+  color: #b59449;
+  background-color: #ffffff;
+  border: 1px solid #d8d2c5;
+}
+
+.editorial-subpage-theme .subpage-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #e2dfd7;
+  box-shadow: 0 4px 18px -8px rgba(13, 36, 30, 0.08);
+  transition:
+    border-color 0.35s var(--ease-executive),
+    transform 0.35s var(--ease-executive),
+    box-shadow 0.35s var(--ease-executive);
+}
+
+.editorial-subpage-theme .subpage-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0f5132, #b59449, transparent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-executive), left 0.35s var(--ease-executive), right 0.35s var(--ease-executive);
+  pointer-events: none;
+}
+
+.editorial-subpage-theme .subpage-card:hover {
+  border-color: #0f5132;
+  box-shadow: 0 16px 34px -14px rgba(15, 81, 50, 0.16);
+  transform: translateY(-2px);
+}
+
+.editorial-subpage-theme .subpage-card:hover::after {
+  opacity: 1;
+  left: 6%;
+  right: 6%;
+}
+
+.editorial-subpage-theme .btn-emerald {
+  background-color: #0f5132;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(15, 81, 50, 0.35);
+  transition: all 0.3s var(--ease-executive);
+}
+
+.editorial-subpage-theme .btn-emerald:hover:not(:disabled) {
+  background-color: #0a3b24;
+  box-shadow: 0 12px 26px -6px rgba(15, 81, 50, 0.45);
+  transform: translateY(-1px);
+}
+
+.editorial-subpage-theme .btn-emerald-outline {
+  background-color: #ffffff;
+  color: #0d241e;
+  border: 1px solid #0f5132;
+  transition: all 0.25s var(--ease-executive);
+}
+
+.editorial-subpage-theme .btn-emerald-outline:hover {
+  background-color: #0f5132;
+  color: #ffffff;
+}
+
+.editorial-subpage-theme .subpage-input {
+  background-color: #ffffff;
+  border: 1px solid #d6d2c7;
+  color: #0d241e;
+}
+
+.editorial-subpage-theme .subpage-input::placeholder {
+  color: #8b877d;
+}
+
+.editorial-subpage-theme .subpage-input:focus {
+  outline: none;
+  border-color: #0f5132;
+  box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12);
+}
+
+.editorial-subpage-theme .subpage-table-head {
+  background-color: #efece4;
+  color: #0d241e;
+}
+
+.editorial-subpage-theme [data-reveal='portrait']::before {
+  background: linear-gradient(90deg, #0f5132, #b59449);
 }
 
 /* Custom Scrollbar */

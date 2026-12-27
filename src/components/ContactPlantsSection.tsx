@@ -47,7 +47,7 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div>
+          <div data-reveal="mask">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
               <MapPin className="w-4 h-4" />
               Belagavi Industrial Footprint &amp; Connect
@@ -60,6 +60,7 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
 
           <button
             onClick={() => onOpenRfq()}
+            data-reveal="rise"
             className="btn-brass inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs self-start cursor-pointer"
           >
             Launch Detailed RFQ Builder
@@ -69,9 +70,11 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
 
         {/* 3 Plant Cards */}
         <div className="grid md:grid-cols-3 gap-5 mb-14">
-          {SUBSIDIARIES.map((unit) => (
+          {SUBSIDIARIES.map((unit, idx) => (
             <div
               key={unit.id}
+              data-reveal="rise"
+              style={{ '--reveal-delay': `${idx * 80}ms` } as React.CSSProperties}
               className="luxury-card p-6 rounded-2xl bg-white flex flex-col justify-between space-y-4"
             >
               <div>
@@ -117,7 +120,7 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
         {/* Contact Hub + Interactive Multi-Mode Form */}
         <div className="grid lg:grid-cols-12 gap-8 items-start mb-20">
           {/* Left Direct Channels */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-5" data-reveal="left">
             <div className="p-6 rounded-2xl bg-white border border-[#D1D5DB] shadow-sm space-y-5">
               <h3 className="font-display text-2xl font-bold text-[#111827]">Direct Corporate Desk</h3>
               <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
@@ -203,7 +206,7 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
           </div>
 
           {/* Right Tabbed Form */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#D1D5DB] shadow-md">
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#D1D5DB] shadow-md" data-reveal="rise">
             <div className="flex flex-wrap gap-2 mb-6">
               {[
                 { id: 'rfq', label: 'Business / OEM Inquiry' },
@@ -338,22 +341,6 @@ export const ContactPlantsSection: React.FC<ContactPlantsSectionProps> = ({ onOp
             </form>
           </div>
         </div>
-
-        {/* Corporate Footer */}
-        <footer className="pt-8 border-t border-[#D1D5DB] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#4B5563]">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <img src="/images/jd-logo.png" alt="JD Group India" className="h-7 w-auto object-contain" />
-            <span>•</span>
-            <span className="font-semibold text-[#111827]">Lotus Engineering</span>
-            <span>•</span>
-            <span className="font-semibold text-[#111827]">Hitech Engineering</span>
-            <span>•</span>
-            <span className="font-semibold text-[#111827]">JD Ferrocast</span>
-          </div>
-          <div className="font-mono-tech text-[11px] text-[#4B5563] text-center md:text-right">
-            © 2026 JD Group India. All rights reserved. • #592, KIADB Machhe Industrial Area, Belagavi - 590014, Karnataka
-          </div>
-        </footer>
       </div>
     </section>
   );

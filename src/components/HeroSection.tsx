@@ -4,6 +4,7 @@ import { OEM_PARTNERS } from '../data/companyData';
 
 interface HeroSectionProps {
   onOpenRfq: (presetDivision?: string) => void;
+  resetToken?: number;
 }
 
 interface HeroSlide {
@@ -77,9 +78,53 @@ const HERO_SLIDES: HeroSlide[] = [
 
 const AUTO_SLIDE_MS = 4800;
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRfq }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRfq, resetToken = 0 }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [preloaderDone, setPreloaderDone] = useState<boolean>(() => {
+    if (typeof document === 'undefined') return true;
+    const preloader = document.getElementById('jd-preloader');
+    return !preloader || preloader.style.display === 'none' || !document.documentElement.classList.contains('jd-preload-lock');
+  });
+
+  // Wait for the 6-second homepage preloader to finish before starting carousel auto-play
+  useEffect(() => {
+    if (preloaderDone) return;
+
+    const checkFinished = () => {
+      const preloader = document.getElementById('jd-preloader');
+      if (
+        !preloader ||
+        preloader.style.display === 'none' ||
+        !document.documentElement.classList.contains('jd-preload-lock')
+      ) {
+        setPreloaderDone(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkFinished()) return;
+
+    const observer = new MutationObserver(() => {
+      if (checkFinished()) {
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    const preloaderEl = document.getElementById('jd-preloader');
+    if (preloaderEl) {
+      observer.observe(preloaderEl, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+
+    return () => observer.disconnect();
+  }, [preloaderDone]);
+
+  // Force reset back to Slide 1 (index 0) when returning to Home / clicking Overview or JD Group logo
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [resetToken]);
 
   const goNext = useCallback(() => {
     setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -90,10 +135,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenRfq }) => {
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (!preloaderDone || isPaused) return;
     const timer = window.setInterval(goNext, AUTO_SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [isPaused, goNext]);
+  }, [preloaderDone, isPaused, goNext, resetToken, activeSlide]);
 
   return (
     <section

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Building2, MapPin, UserCheck, CheckCircle2, ArrowUpRight, Layers } from 'lucide-react';
 import { SUBSIDIARIES, COMPANY_INFO } from '../data/companyData';
+import { CountUpNumber } from './CountUpNumber';
 
 interface DivisionsSectionProps {
   onOpenRfq: (presetDivision?: string) => void;
@@ -17,7 +18,7 @@ export const DivisionsSection: React.FC<DivisionsSectionProps> = ({ onOpenRfq })
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Mission Banner */}
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7" data-reveal="mask">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
               <Layers className="w-4 h-4" />
               Three Specialized Manufacturing Entities
@@ -27,7 +28,7 @@ export const DivisionsSection: React.FC<DivisionsSectionProps> = ({ onOpenRfq })
               <span className="text-[#B91C1C]">Molten Iron to Global OEM Delivery</span>
             </h2>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5" data-reveal="right">
             <div className="p-4 sm:p-5 rounded-xl bg-[#F3F4F6] border-l-4 border-[#B91C1C] text-xs sm:text-sm text-[#4B5563] italic leading-relaxed shadow-sm">
               “{COMPANY_INFO.mission}”
               <div className="not-italic text-[11px] font-mono-tech font-semibold text-[#B91C1C] mt-2">
@@ -39,12 +40,14 @@ export const DivisionsSection: React.FC<DivisionsSectionProps> = ({ onOpenRfq })
 
         {/* 3 Subsidiary Selector Cards */}
         <div className="grid md:grid-cols-3 gap-5 mb-8">
-          {SUBSIDIARIES.map((unit) => {
+          {SUBSIDIARIES.map((unit, idx) => {
             const isSelected = unit.id === selectedId;
             return (
               <button
                 key={unit.id}
                 onClick={() => setSelectedId(unit.id)}
+                data-reveal="pop"
+                style={{ '--reveal-delay': `${idx * 100}ms` } as React.CSSProperties}
                 className={`luxury-card text-left p-6 rounded-2xl transition-all duration-300 cursor-pointer relative overflow-hidden group ${
                   isSelected
                     ? '!border-[#B91C1C] !bg-[#F3F4F6] ring-1 ring-[#B91C1C]/30 shadow-lg'
@@ -75,7 +78,15 @@ export const DivisionsSection: React.FC<DivisionsSectionProps> = ({ onOpenRfq })
                 )}
                 <p className="text-sm text-[#B91C1C] font-semibold mt-1.5">{unit.tagline}</p>
                 <div className="mt-5 pt-4 border-t border-[#D1D5DB] flex items-center justify-between text-xs text-[#4B5563]">
-                  <span className="font-medium">{unit.heroStat.value}</span>
+                  <span className="font-medium">
+                    {unit.id === 'ferrocast' ? (
+                      <CountUpNumber end={10000} suffix=" MT/yr" />
+                    ) : unit.id === 'lotus' ? (
+                      <CountUpNumber end={40} suffix="+ Machines" formatLocale={false} />
+                    ) : (
+                      <CountUpNumber end={30} suffix="+ Years" formatLocale={false} />
+                    )}
+                  </span>
                   <span className={`font-mono-tech font-semibold ${isSelected ? 'text-[#B91C1C]' : 'text-[#111827]'}`}>
                     {isSelected ? 'ACTIVE VIEW' : 'CLICK TO INSPECT →'}
                   </span>
@@ -86,7 +97,10 @@ export const DivisionsSection: React.FC<DivisionsSectionProps> = ({ onOpenRfq })
         </div>
 
         {/* Deep-Dive Panel for Active Subsidiary */}
-        <div className="rounded-3xl bg-white border border-[#D1D5DB] shadow-[0_18px_48px_-16px_rgba(17,24,39,0.12)] overflow-hidden grid lg:grid-cols-12">
+        <div
+          data-reveal="rise"
+          className="rounded-3xl bg-white border border-[#D1D5DB] shadow-[0_18px_48px_-16px_rgba(17,24,39,0.12)] overflow-hidden grid lg:grid-cols-12"
+        >
           {/* Image & Telemetry Overlay */}
           <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-[440px]">
             <img

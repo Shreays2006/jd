@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Flame, Cpu, Box, Gauge, ArrowRight, Check } from 'lucide-react';
 import { FOUNDRY_SPECS, MOULDING_BOXES, MACHINE_PARK } from '../data/companyData';
+import { CountUpNumber } from './CountUpNumber';
 
 export const CapabilitiesSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'foundry' | 'machining'>('foundry');
@@ -24,14 +25,16 @@ export const CapabilitiesSection: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Mode Toggle */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
+          <div data-reveal="mask">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold mb-3">
               <Gauge className="w-4 h-4" />
               Infrastructure &amp; Manufacturing Muscle
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] tracking-tight">
               Automated Foundry &amp;{' '}
-              <span className="text-[#B91C1C]">40+ CNC Machine Park</span>
+              <span className="text-[#B91C1C]">
+                <CountUpNumber end={40} suffix="+ CNC Machine Park" formatLocale={false} />
+              </span>
             </h2>
           </div>
 
@@ -66,16 +69,24 @@ export const CapabilitiesSection: React.FC = () => {
           <div className="space-y-8">
             {/* 6 Core Foundry Telemetry Specs */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {FOUNDRY_SPECS.map((spec) => (
+              {FOUNDRY_SPECS.map((spec, idx) => (
                 <div
                   key={spec.label}
+                  data-reveal="wave"
+                  style={{ '--reveal-delay': `${idx * 65}ms` } as React.CSSProperties}
                   className="luxury-card p-6 rounded-2xl bg-white group"
                 >
                   <div className="text-[11px] font-mono-tech uppercase tracking-wider text-[#4B5563] font-semibold">
                     {spec.label}
                   </div>
                   <div className="font-display text-xl sm:text-2xl font-bold text-[#111827] mt-2 group-hover:text-[#B91C1C] transition-colors">
-                    {spec.value}
+                    {spec.label === 'Annual Melting Capacity' ? (
+                      <CountUpNumber end={10000} suffix=" Tons / Year" />
+                    ) : spec.label === 'Induction Furnace' ? (
+                      <CountUpNumber end={500} suffix=" kW Medium Frequency" formatLocale={false} />
+                    ) : (
+                      spec.value
+                    )}
                   </div>
                   <p className="text-xs sm:text-sm text-[#4B5563] mt-2 leading-relaxed">{spec.detail}</p>
                 </div>
@@ -84,7 +95,7 @@ export const CapabilitiesSection: React.FC = () => {
 
             {/* Interactive Moulding Box & Casting Weight Configurator */}
             <div className="rounded-3xl bg-white border border-[#D1D5DB] shadow-md p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 space-y-6" data-reveal="left">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#B91C1C]/10 border border-[#B91C1C]/25 text-[11px] font-mono-tech font-semibold text-[#B91C1C] mb-3">
                     <Box className="w-3.5 h-3.5" />
@@ -161,7 +172,7 @@ export const CapabilitiesSection: React.FC = () => {
               </div>
 
               {/* Right Visual Blueprint Box Scaling Diagram */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6" data-reveal="zoom-right">
                 <div className="rounded-2xl bg-[#F3F4F6] border border-[#D1D5DB] p-6 sm:p-8 relative overflow-hidden">
                   <div className="flex items-center justify-between text-[11px] font-mono-tech text-[#4B5563] mb-6">
                     <span>MOULDING FLASK ENVELOPE // {MOULDING_BOXES[selectedBoxIdx].code}</span>
@@ -214,7 +225,10 @@ export const CapabilitiesSection: React.FC = () => {
         {activeTab === 'machining' && (
           <div className="space-y-8">
             <div className="rounded-3xl bg-white border border-[#D1D5DB] shadow-md p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#D1D5DB] h-72 lg:h-full min-h-[280px]">
+              <div
+                data-reveal="left"
+                className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#D1D5DB] h-72 lg:h-full min-h-[280px]"
+              >
                 <img
                   src="/images/machining-vmc.jpg"
                   alt="JD Group CNC VMC Machining Park"
@@ -222,7 +236,9 @@ export const CapabilitiesSection: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111827] via-[#111827]/20 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
-                  <div className="text-3xl font-display font-bold text-white">40+ Machines</div>
+                  <div className="text-3xl font-display font-bold text-white">
+                    <CountUpNumber end={40} suffix="+ Machines" formatLocale={false} />
+                  </div>
                   <div className="text-xs text-[#E5E7EB] font-mono-tech mt-1">
                     {totalMachines} CORE CNC/SPM ASSETS + GRINDING, BORING &amp; BALANCING CELLS
                   </div>
@@ -230,9 +246,11 @@ export const CapabilitiesSection: React.FC = () => {
               </div>
 
               <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-                {MACHINE_PARK.map((machine) => (
+                {MACHINE_PARK.map((machine, idx) => (
                   <div
                     key={machine.code}
+                    data-reveal="wave"
+                    style={{ '--reveal-delay': `${idx * 65}ms` } as React.CSSProperties}
                     className="p-5 rounded-2xl bg-[#F3F4F6] border border-[#D1D5DB] hover:border-[#B91C1C] transition-all"
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -240,7 +258,8 @@ export const CapabilitiesSection: React.FC = () => {
                         {machine.code}
                       </span>
                       <span className="font-display text-2xl font-bold text-[#111827]">
-                        {machine.count} <span className="text-xs font-normal text-[#4B5563]">Units</span>
+                        <CountUpNumber end={machine.count} formatLocale={false} />{' '}
+                        <span className="text-xs font-normal text-[#4B5563]">Units</span>
                       </span>
                     </div>
                     <h4 className="font-display text-base font-bold text-[#111827]">{machine.name}</h4>

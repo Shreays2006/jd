@@ -12,6 +12,10 @@ dist-ssr/
 build/
 .vite/
 
+# Persistent local database & uploaded resumes
+data/
+uploads/
+
 # Logs & OS files
 *.log
 npm-debug.log*

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Users, History, Quote, Sparkles } from 'lucide-react';
 import { LEADERSHIP_TEAM, AWARDS, TIMELINE, COMPANY_INFO } from '../data/companyData';
+import { CountUpNumber } from './CountUpNumber';
 
 export const LeadershipLegacySection: React.FC = () => {
   const founder = LEADERSHIP_TEAM[0];
@@ -11,7 +12,7 @@ export const LeadershipLegacySection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Founder Spotlight & Heritage Story */}
         <div className="grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 space-y-5" data-reveal="left">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.22em] text-[#B91C1C] font-semibold">
               <History className="w-4 h-4" />
               Heritage &amp; Leadership • Est. 1989
@@ -21,7 +22,11 @@ export const LeadershipLegacySection: React.FC = () => {
               <span className="text-[#B91C1C]">Global Engineering Leader</span>
             </h2>
             <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
-              Established in <span className="text-[#111827] font-bold">1989</span> by{' '}
+              Established in{' '}
+              <span className="text-[#111827] font-bold">
+                <CountUpNumber end={1989} formatLocale={false} />
+              </span>{' '}
+              by{' '}
               <span className="text-[#111827] font-bold">{COMPANY_INFO.founder}</span>, JD Group’s journey embodies
               resilience and engineering ambition. Starting from humble beginnings as a foundry supervisor, Mr. Desai
               founded Lotus Engineering and scaled it into a multi-plant industrial powerhouse spanning automated iron
@@ -45,7 +50,7 @@ export const LeadershipLegacySection: React.FC = () => {
           </div>
 
           {/* 1989–Present Vertical Timeline */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6" data-reveal="right">
             <div className="p-6 sm:p-8 rounded-3xl bg-[#F3F4F6] border border-[#D1D5DB] shadow-sm space-y-6">
               <div className="text-xs font-mono-tech uppercase tracking-wider text-[#B91C1C] font-semibold">
                 Corporate Evolution Timeline
@@ -68,7 +73,7 @@ export const LeadershipLegacySection: React.FC = () => {
 
         {/* Executive & Plant Leadership Team */}
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8" data-reveal="mask">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.2em] text-[#B91C1C] font-semibold mb-2">
                 <Users className="w-4 h-4" />
@@ -79,23 +84,28 @@ export const LeadershipLegacySection: React.FC = () => {
               </h3>
             </div>
             <div className="text-xs font-mono-tech text-[#4B5563] font-medium">
-              7 EXECUTIVE LEADERS • 3 PLANTS • BELAGAVI
+              <CountUpNumber end={7} formatLocale={false} /> EXECUTIVE LEADERS •{' '}
+              <CountUpNumber end={3} formatLocale={false} /> PLANTS • BELAGAVI
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {executives.map((leader) => (
+            {executives.map((leader, idx) => (
               <div
                 key={leader.name}
+                data-reveal="portrait"
+                style={{ '--reveal-delay': `${idx * 80}ms` } as React.CSSProperties}
                 className="luxury-card p-5 rounded-2xl flex flex-col justify-between bg-white"
               >
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-[#F3F4F6] border border-[#D1D5DB] flex items-center justify-center font-display font-bold text-sm text-[#B91C1C] mb-4">
                     {leader.initials}
                   </div>
-                  <h4 className="font-display text-base font-bold text-[#111827]">{leader.name}</h4>
-                  <div className="text-xs font-semibold text-[#B91C1C] mt-0.5">{leader.role}</div>
-                  <div className="text-[11px] font-mono-tech text-[#4B5563] mt-0.5">{leader.division}</div>
+                  <div className="leader-meta">
+                    <h4 className="font-display text-base font-bold text-[#111827]">{leader.name}</h4>
+                    <div className="text-xs font-semibold text-[#B91C1C] mt-0.5">{leader.role}</div>
+                    <div className="text-[11px] font-mono-tech text-[#4B5563] mt-0.5">{leader.division}</div>
+                  </div>
                 </div>
                 <p className="text-xs text-[#4B5563] mt-4 leading-relaxed">{leader.bio}</p>
               </div>
@@ -105,7 +115,7 @@ export const LeadershipLegacySection: React.FC = () => {
 
         {/* Awards & Accolades Wall */}
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8" data-reveal="mask">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-[0.2em] text-[#B91C1C] font-semibold mb-2">
                 <Award className="w-4 h-4" />
@@ -125,6 +135,8 @@ export const LeadershipLegacySection: React.FC = () => {
             {AWARDS.map((award, idx) => (
               <div
                 key={`${award.title}-${idx}`}
+                data-reveal="wave"
+                style={{ '--reveal-delay': `${idx * 65}ms` } as React.CSSProperties}
                 className="p-5 rounded-2xl bg-[#F3F4F6] border border-[#D1D5DB] hover:border-[#B91C1C] transition-all shadow-sm"
               >
                 <div className="flex items-center justify-between mb-3">
