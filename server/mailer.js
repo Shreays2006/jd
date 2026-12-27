@@ -7,7 +7,7 @@ const escapeHtml = (str = '') =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-export async function sendApplicationNotification(application, resumeAbsolutePath) {
+export async function sendApplicationNotification(application, resumeBuffer) {
   const gmailUser = process.env.GMAIL_USER;
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
   const ownerEmail = process.env.OWNER_EMAIL || gmailUser;
@@ -107,12 +107,15 @@ export async function sendApplicationNotification(application, resumeAbsolutePat
       replyTo: application.email,
       subject: `New Job Application: ${application.role} – ${application.company} (${application.fullName})`,
       html: htmlBody,
-      attachments: [
-        {
-          filename: application.resumeOriginalName,
-          path: resumeAbsolutePath,
-        },
-      ],
+      attachments: resumeBuffer
+        ? [
+            {
+              filename: application.resumeOriginalName,
+              content: resumeBuffer,
+              contentType: application.resumeMime,
+            },
+          ]
+        : [],
     });
 
     return { sent: true };
