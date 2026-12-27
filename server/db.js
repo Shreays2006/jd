@@ -16,12 +16,31 @@ export const ALLOWED_COMPANIES = [
   'Hitech Engineering',
 ];
 
-const postgresUrl =
-  process.env.POSTGRES_URL ||
-  process.env.DATABASE_URL_UNPOOLED ||
-  (process.env.DATABASE_URL && /^postgres(ql)?:\/\//i.test(process.env.DATABASE_URL)
-    ? process.env.DATABASE_URL
-    : '');
+function resolvePostgresUrl() {
+  const directCandidates = [
+    process.env.POSTGRES_URL,
+    process.env.POSTGRES_URL_NON_POOLING,
+    process.env.DATABASE_URL_UNPOOLED,
+    process.env.DATABASE_URL,
+  ];
+  for (const val of directCandidates) {
+    if (val && /^postgres(ql)?:\/\//i.test(val.trim())) {
+      return val.trim();
+    }
+  }
+  for (const [key, val] of Object.entries(process.env)) {
+    if (
+      /(POSTGRES_URL|DATABASE_URL)/i.test(key) &&
+      typeof val === 'string' &&
+      /^postgres(ql)?:\/\//i.test(val.trim())
+    ) {
+      return val.trim();
+    }
+  }
+  return '';
+}
+
+const postgresUrl = resolvePostgresUrl();
 
 const isVercel = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 

@@ -72,7 +72,7 @@ function requireAdmin(req, res, next) {
   }
 }
 
-// Health check
+// Health check (safe boolean diagnostics only — never exposes secret values)
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
@@ -83,6 +83,13 @@ app.get('/api/health', (_req, res) => {
         process.env.GMAIL_APP_PASSWORD &&
         !process.env.GMAIL_USER.includes('your-sender-gmail')
     ),
+    adminEnvConfigured: {
+      adminEmailSet: Boolean(process.env.ADMIN_EMAIL && process.env.ADMIN_EMAIL.trim()),
+      adminPasswordSet: Boolean(process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim()),
+      adminHashSet: Boolean(
+        process.env.ADMIN_PASSWORD_HASH && process.env.ADMIN_PASSWORD_HASH.trim().startsWith('$2')
+      ),
+    },
   });
 });
 
@@ -186,17 +193,17 @@ app.post('/api/admin/login', (req, res) => {
   const { email = '', password = '' } = req.body || {};
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@jdgroupindia.com').trim().toLowerCase();
   const passwordHash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
-  const plainPassword = process.env.ADMIN_PASSWORD || 'JDGroupAdmin@2026';
+  const plainPassword = (process.env.ADMIN_PASSWORD || 'JDGroupAdmin@2026').trim();
 
   if (String(email).trim().toLowerCase() !== adminEmail) {
     return res.status(401).json({ error: 'Invalid admin email or password.' });
   }
 
   let passwordValid = false;
-  if (passwordHash) {
+  if (passwordHash && passwordHash.startsWith('$2')) {
     passwordValid = bcrypt.compareSync(String(password), passwordHash);
   } else {
-    passwordValid = String(password) === plainPassword;
+    passwordValid = String(password).trim() === plainPassword;
   }
 
   if (!passwordValid) {
